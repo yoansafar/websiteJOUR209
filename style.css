@@ -969,6 +969,92 @@ blockquote cite {
 }
 
 
+/* ── Audio Player ── */
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--rule);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--bg);
+}
+
+.ap-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ap-btn:hover { background: var(--ink); }
+.ap-btn:hover svg { fill: #fff; }
+
+.ap-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--ink);
+}
+
+.ap-track {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ap-bar {
+  width: 100%;
+  height: 2px;
+  background: var(--rule);
+  cursor: pointer;
+  position: relative;
+}
+
+.ap-fill {
+  height: 100%;
+  background: var(--ink);
+  width: 0%;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+.ap-times {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.ap-speed {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--mid);
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.ap-speed:hover { border-color: var(--ink); color: var(--ink); }
+
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .photo-pair { grid-template-columns: 1fr; }

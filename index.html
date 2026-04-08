@@ -64,10 +64,7 @@
         <text x="58" y="93" text-anchor="end" font-size="10" fill="#888" font-family="Inter,sans-serif">20</text>
         <text x="58" y="44" text-anchor="end" font-size="10" fill="#888" font-family="Inter,sans-serif">25</text>
 
-        <!-- Y-axis title -->
-        <text transform="rotate(-90)" x="-155" y="14" font-size="9" fill="#aaa" font-family="Inter,sans-serif" letter-spacing="0.05em">Age-specific rates (per 100,000 population)</text>
-
-        <!-- Group 0: 10–14 | cx=117 -->
+<!-- Group 0: 10–14 | cx=117 -->
         <rect x="81"  y="260" width="22" height="25"  fill="#6cba8b"/>
         <rect x="106" y="270" width="22" height="15"  fill="#1a5c32"/>
         <rect x="131" y="265" width="22" height="20"  fill="#aab4be"/>
@@ -140,7 +137,6 @@
 
         <p class="fade-in">The initiative to set one up in NDG was spearheaded by Kaden Nelson, who works for the Eva Marsden Centre. Previously known as the N.D.G. Senior Citizens' Council, the Eva Marsden Centre advocates for the respect and empowerment of older people.</p>
 
-        <p class="fade-in">A report by Statistics Canada showed that while men account for just over 50 per cent of the population, suicide rates among men are almost three times that of women. These numbers are especially prevalent among those who are middle-aged or older. Older men often feel more isolated than older women, especially those who have lost a spouse, as they often have no meaningful, informal connections outside of that relationship.</p>
       </div>
     </div>
   </article>
@@ -155,7 +151,6 @@
   <article class="article">
     <div class="article__inner">
       <div class="article__body">
-        <p class="fade-in">Nelson noted that although there were many activities available for older people in general and older women, there was no project aimed at de-isolating older men specifically. The Men's Shed aims to tackle that by bringing men together in a space where they can share ideas, communicate with each other, and build a support network so they can help each other out in times of need.</p>
 
         <p class="fade-in">Although the project is not focused on younger men, Doran and Roman Smith — a father and son who attended the inaugural meeting — hope that intergenerational learning can be a large part of the organization moving forward. In many Men's Sheds there are people of all ages, some as young as 11.</p>
 
@@ -166,7 +161,6 @@
 
         <p class="fade-in">His son Roman added a perspective that speaks to the quiet crisis facing younger men too: "I feel like the guidance we have right next to us — like our parents, friends and teachers — goes over our heads most of the time. Taking the time with my dad to really talk about things like relationships or mental health really puts things into perspective."</p>
 
-        <p class="fade-in">While Nelson is starting out as program co-ordinator, he hopes to create a self-sustaining program that can be led by the shedders themselves. His vision for NDG's Men's Shed is to expand, get as many participants as possible, so that the group can continue even without him at the helm.</p>
       </div>
     </div>
   </article>
@@ -176,6 +170,28 @@
     <p class="section-intro__eyebrow">In Their Own Words</p>
     <h2 class="section-intro__title">Voices from the Men's Shed</h2>
     <p class="section-intro__body">The following are excerpts from interviews conducted at NDG's inaugural Men's Shed meeting on January 23, 2026.</p>
+
+    <!-- Audio player -->
+    <div class="audio-player fade-in" id="audioPlayer">
+      <audio id="mainAudio" src="mens_shed_audio.mp3" preload="metadata"></audio>
+
+      <button class="ap-btn" id="apPlay" aria-label="Play / Pause">
+        <svg id="apPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="apPauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+
+      <div class="ap-track">
+        <div class="ap-bar" id="apBar">
+          <div class="ap-fill" id="apFill"></div>
+        </div>
+        <div class="ap-times">
+          <span id="apCurrent">0:00</span>
+          <span id="apDuration">—</span>
+        </div>
+      </div>
+
+      <button class="ap-speed" id="apSpeed" aria-label="Playback speed">1×</button>
+    </div>
   </div>
 
   <!-- Interview: Kaden Nelson -->
@@ -211,6 +227,30 @@
     <cite>— Kregg Hetherington, Anthropology &amp; Sociology, Concordia University</cite>
   </div>
 
+  <!-- Audio player 2 -->
+  <div class="section-intro" style="padding: 2rem; border-top: none;">
+    <div class="audio-player fade-in" id="audioPlayer2">
+      <audio id="mainAudio2" src="mens_shed_community.mp3" preload="metadata"></audio>
+
+      <button class="ap-btn" id="apPlay2" aria-label="Play / Pause">
+        <svg id="apPlayIcon2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="apPauseIcon2" viewBox="0 0 24 24" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+
+      <div class="ap-track">
+        <div class="ap-bar" id="apBar2">
+          <div class="ap-fill" id="apFill2"></div>
+        </div>
+        <div class="ap-times">
+          <span id="apCurrent2">0:00</span>
+          <span id="apDuration2">—</span>
+        </div>
+      </div>
+
+      <button class="ap-speed" id="apSpeed2" aria-label="Playback speed">1×</button>
+    </div>
+  </div>
+
   <!-- Interview: Doran & Roman Smith -->
   <section class="interview">
     <div class="interview__inner">
@@ -240,7 +280,7 @@
 
   <!-- Closing quote -->
   <div class="pull-quote fade-in">
-    <p>"They talked openly about people who are lonely, depressed, or lacking confidence — and that impressed me."</p>
+    <p>"They talked openly about people who are lonely, depressed, or lacking confidence and that impressed me."</p>
     <cite>— Douglas Dayton, attending his first Men's Shed meeting</cite>
   </div>
 
@@ -262,6 +302,83 @@
       const scrolled = window.scrollY;
       const total = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = (scrolled / total * 100) + '%';
+    });
+
+    // Audio player
+    const audio = document.getElementById('mainAudio');
+    const apPlay = document.getElementById('apPlay');
+    const apPlayIcon = document.getElementById('apPlayIcon');
+    const apPauseIcon = document.getElementById('apPauseIcon');
+    const apFill = document.getElementById('apFill');
+    const apBar = document.getElementById('apBar');
+    const apCurrent = document.getElementById('apCurrent');
+    const apDuration = document.getElementById('apDuration');
+    const apSpeed = document.getElementById('apSpeed');
+    const speeds = [1, 2];
+    let speedIdx = 0;
+
+    function fmtTime(s) {
+      if (isNaN(s)) return '0:00';
+      const m = Math.floor(s / 60);
+      return m + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    }
+
+    apPlay.addEventListener('click', () => {
+      if (audio.paused) { audio.play(); apPlayIcon.style.display='none'; apPauseIcon.style.display='block'; }
+      else { audio.pause(); apPlayIcon.style.display='block'; apPauseIcon.style.display='none'; }
+    });
+
+    audio.addEventListener('loadedmetadata', () => { apDuration.textContent = fmtTime(audio.duration); });
+    audio.addEventListener('timeupdate', () => {
+      apFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      apCurrent.textContent = fmtTime(audio.currentTime);
+    });
+    audio.addEventListener('ended', () => { apPlayIcon.style.display='block'; apPauseIcon.style.display='none'; });
+
+    apBar.addEventListener('click', e => {
+      const r = apBar.getBoundingClientRect();
+      audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+    });
+
+    apSpeed.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      audio.playbackRate = speeds[speedIdx];
+      apSpeed.textContent = speeds[speedIdx] + '×';
+    });
+
+    // Audio player 2
+    const audio2 = document.getElementById('mainAudio2');
+    const apPlay2 = document.getElementById('apPlay2');
+    const apPlayIcon2 = document.getElementById('apPlayIcon2');
+    const apPauseIcon2 = document.getElementById('apPauseIcon2');
+    const apFill2 = document.getElementById('apFill2');
+    const apBar2 = document.getElementById('apBar2');
+    const apCurrent2 = document.getElementById('apCurrent2');
+    const apDuration2 = document.getElementById('apDuration2');
+    const apSpeed2 = document.getElementById('apSpeed2');
+    let speedIdx2 = 0;
+
+    apPlay2.addEventListener('click', () => {
+      if (audio2.paused) { audio2.play(); apPlayIcon2.style.display='none'; apPauseIcon2.style.display='block'; }
+      else { audio2.pause(); apPlayIcon2.style.display='block'; apPauseIcon2.style.display='none'; }
+    });
+
+    audio2.addEventListener('loadedmetadata', () => { apDuration2.textContent = fmtTime(audio2.duration); });
+    audio2.addEventListener('timeupdate', () => {
+      apFill2.style.width = (audio2.currentTime / audio2.duration * 100) + '%';
+      apCurrent2.textContent = fmtTime(audio2.currentTime);
+    });
+    audio2.addEventListener('ended', () => { apPlayIcon2.style.display='block'; apPauseIcon2.style.display='none'; });
+
+    apBar2.addEventListener('click', e => {
+      const r = apBar2.getBoundingClientRect();
+      audio2.currentTime = ((e.clientX - r.left) / r.width) * audio2.duration;
+    });
+
+    apSpeed2.addEventListener('click', () => {
+      speedIdx2 = (speedIdx2 + 1) % speeds.length;
+      audio2.playbackRate = speeds[speedIdx2];
+      apSpeed2.textContent = speeds[speedIdx2] + '×';
     });
 
     // Fade-in on scroll
